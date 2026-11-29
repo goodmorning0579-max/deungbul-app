@@ -195,7 +195,7 @@ textarea{width:100%;min-height:90px;resize:vertical;background:var(--ink3);borde
 .dict-empty{color:var(--itd);font-size:12px;text-align:center;padding:16px 0;}
 .tools-fab{position:fixed;right:14px;bottom:144px;width:50px;height:58px;border-radius:16px;background:linear-gradient(135deg,#c9972a,#a8791f);border:none;color:#1a1408;font-size:19px;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:998;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;}
 .tools-fab .dict-fab-label{color:#1a1408;}
-.tools-fab-menu{position:fixed;right:14px;bottom:206px;z-index:999;display:flex;flex-direction:column;gap:7px;}
+.tools-fab-menu{position:fixed;right:14px;bottom:206px;z-index:999;display:flex;flex-direction:column;gap:7px;max-height:calc(100vh - 230px);overflow-y:auto;}
 .tools-fab-menu button{background:#1a1f2e;border:1px solid rgba(201,151,42,.4);color:var(--it);padding:11px 14px;border-radius:11px;font-size:12.5px;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer;white-space:nowrap;}
 .tools-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:flex-end;justify-content:center;}
 .tools-sheet-overlay.split-view{background:transparent;pointer-events:none;}
@@ -891,6 +891,7 @@ body.light-mode .fschip.active,body.light-mode .fschip-d.active{color:#5e3f05;}
 <button id="dictFab" class="dict-fab" title="영한사전 (누르고 있으면 이동)">📘<span class="dict-fab-label">사전</span></button>
 <button id="toolsFab" class="tools-fab" title="배경연구·기록장을 팝업으로 열기">🧰<span class="dict-fab-label">도구</span></button>
 <div id="toolsFabMenu" class="tools-fab-menu" style="display:none;">
+  <button data-cmpmenu>🪟 본문 대조창</button>
   <button data-tool="study">📚 배경연구</button>
   <button data-tool="journal">📝 기록장</button>
   <button data-bsopen>🔎 성경 단어 검색</button>
@@ -6491,7 +6492,7 @@ document.addEventListener("change",(e)=>{
 
 /*VER-START*/
 (function(){
-  var V="2026-11-18 · v106";
+  var V="2026-11-18 · v107";
   /* 성경 본문 글꼴: 기본은 명조, 설정에서 고딕 등으로 바꿀 수 있음 */
   var GFU="https://fonts.googleapis.com/css2?family=";
   var BF={

@@ -425,7 +425,7 @@ textarea:focus{outline:none; border-color:var(--gold);}
 .dict-empty-d{color:var(--ink-text-dim);font-size:13px;text-align:center;padding:18px 0;}
 .tools-fab-d{position:fixed;right:22px;bottom:96px;width:56px;height:62px;border-radius:18px;background:linear-gradient(135deg,#c9972a,#a8791f);border:none;color:#1a1408;font-size:21px;box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:998;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;}
 .tools-fab-d .dict-fab-d-label{color:#1a1408;}
-.tools-fab-menu-d{position:fixed;right:22px;bottom:162px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.tools-fab-menu-d{position:fixed;right:22px;bottom:162px;z-index:999;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 190px);overflow-y:auto;}
 .tools-fab-menu-d button{background:#1a1f2e;border:1px solid rgba(201,151,42,.4);color:var(--ink-text);padding:12px 16px;border-radius:12px;font-size:13px;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer;white-space:nowrap;}
 .tools-fab-menu-d button:hover{background:#232a3d;border-color:#c9972a;}
 .tools-sheet-overlay-d{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:flex-end;justify-content:center;}
@@ -560,6 +560,7 @@ body.light-mode .fschip.active,body.light-mode .fschip-d.active{color:#5e3f05;}
 <button id="dictFabD" class="dict-fab-d" title="영한사전 (드래그하면 이동)">📘<span class="dict-fab-d-label">사전</span></button>
 <button id="toolsFabD" class="tools-fab-d" title="배경연구·기록장을 팝업으로 열기">🧰<span class="dict-fab-d-label">도구</span></button>
 <div id="toolsFabMenuD" class="tools-fab-menu-d" style="display:none;">
+  <button data-cmpmenu>🪟 본문 대조창</button>
   <button data-tool="study">📚 배경연구 (원어·역사·문화·인물·지리)</button>
   <button data-tool="journal">📝 기록장 (묵상·음성·설교)</button>
   <button data-bsopen>🔎 성경 단어 검색</button>
@@ -6928,7 +6929,7 @@ window.loadApiKey().then(async function(){
 
 /*VER-START*/
 (function(){
-  var V="2026-11-18 · v106";
+  var V="2026-11-18 · v107";
   /* 성경 본문 글꼴: 기본은 명조, 설정에서 고딕 등으로 바꿀 수 있음 */
   var GFU="https://fonts.googleapis.com/css2?family=";
   var BF={
